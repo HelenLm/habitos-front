@@ -101,7 +101,7 @@ export class DashboardComponent implements OnInit {
     const idUsuario = this.obtenerIdDesdeToken();
     if (idUsuario) {
       // Intentamos cargar la foto, pero si da 404 puedes manejar una imagen por defecto en el HTML con (error)
-      this.imagenPerfilUrl = `http://localhost:8080/api/usuarios/${idUsuario}/foto`;
+      this.imagenPerfilUrl = `https://habitos-back.onrender.com/api/usuarios/${idUsuario}/foto`;
     } else {
       this.imagenPerfilUrl = 'assets/default-avatar.png'; // Respaldo por si no hay sesión
     }

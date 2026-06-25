@@ -8,7 +8,7 @@ import { Observable, tap } from 'rxjs';
 export class AuthService {
 
   // URL de tu controlador de autenticación en Java
-  private apiUrl = 'http://localhost:8080/api/auth';
+  private apiUrl = 'https://habitos-back.onrender.com/api/auth';
 
   constructor(private http: HttpClient) { }
 
@@ -49,7 +49,7 @@ export class AuthService {
     };
 
     // Y aquí usamos el idUsuario de forma dinámica en la URL
-    return this.http.put(`http://localhost:8080/api/usuarios/${idUsuario}/foto`, formData, { headers });
+    return this.http.put(`https://habitos-back.onrender.com/api/usuarios/${idUsuario}/foto`, formData, { headers });
   }
 
 

@@ -8,7 +8,7 @@ import { AuthService } from './auth';
 })
 export class HabitoService {
 
-  private apiUrl = 'http://localhost:8080/api/habitos';
+  private apiUrl = 'https://habitos-back.onrender.com/api/habitos';
 
   constructor(private http: HttpClient, private authService: AuthService) { }
 
@@ -24,7 +24,7 @@ export class HabitoService {
   // 1. Obtener todos los hábitos del usuario autenticado
   obtenerHabitos(): Observable<any[]> {
     // 🎯 CORREGIDO: Ahora sí le pasamos los headers con el token
-    return this.http.get<any[]>('http://localhost:8080/api/habitos', { headers: this.getHeaders() });
+    return this.http.get<any[]>('https://habitos-back.onrender.com/api/habitos', { headers: this.getHeaders() });
   }
 
   // 2. Marcar/Desmarcar un hábito (Asistencia) para el día de hoy
@@ -41,22 +41,22 @@ export class HabitoService {
   }
 
   obtenerCategorias(): Observable<any[]> {
-    return this.http.get<any[]>('http://localhost:8080/api/categorias', { headers: this.getHeaders() });
+    return this.http.get<any[]>('https://habitos-back.onrender.com/api/categorias', { headers: this.getHeaders() });
   }
 
   crearHabito(habito: any): Observable<any> {
-    return this.http.post('http://localhost:8080/api/habitos', habito, { headers: this.getHeaders() });
+    return this.http.post('https://habitos-back.onrender.com/api/habitos', habito, { headers: this.getHeaders() });
   }
 
   crearCategoria(categoria: any): Observable<any> {
-    return this.http.post('http://localhost:8080/api/categorias', categoria, { headers: this.getHeaders() });
+    return this.http.post('https://habitos-back.onrender.com/api/categorias', categoria, { headers: this.getHeaders() });
   }
 
   eliminarCategoria(idCategoria: number): Observable<any> {
-    return this.http.delete(`http://localhost:8080/api/categorias/${idCategoria}`, { headers: this.getHeaders() });
+    return this.http.delete(`https://habitos-back.onrender.com/api/categorias/${idCategoria}`, { headers: this.getHeaders() });
   }
 
   descargarTrackerPdf(idUsuario: number): Observable<Blob> {
-    return this.http.get(`http://localhost:8080/api/usuarios/${idUsuario}/pdf`, { responseType: 'blob' });
+    return this.http.get(`https://habitos-back.onrender.com/api/usuarios/${idUsuario}/pdf`, { responseType: 'blob' });
   }
 }

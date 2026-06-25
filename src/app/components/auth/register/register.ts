@@ -30,7 +30,7 @@ export class Register {
     }
 
     // 🎯 Petición POST directa a tu endpoint público de Spring Boot
-    this.http.post('http://localhost:8080/api/auth/register', this.usuario).subscribe({
+    this.http.post('https://habitos-back.onrender.com/api/auth/register', this.usuario).subscribe({
       next: (response: any) => {
         console.log('¡Usuario registrado con éxito!', response);
         alert('Registro exitoso. Ahora puedes iniciar sesión.');
