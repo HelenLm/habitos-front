@@ -1,0 +1,315 @@
+/* Contenedor Base */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background-color: #f4f6f9;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Sidebar Estilizado */
+.sidebar {
+  width: 260px;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  justify-content: space-between;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 40px;
+  flex-grow: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #555;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav-item.active, .nav-item:hover {
+  background-color: #eeeaf7;
+  color: #3f2b96;
+  font-weight: 600;
+}
+
+/* Perfil de Usuario abajo */
+.user-profile {
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+/* Área de Contenido Principal */
+.main-content {
+  flex-grow: 1;
+  padding: 32px;
+  overflow-y: auto;
+}
+
+/* Header con botones */
+.action-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.left-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-primary {
+  background-color: #1e0b57;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-secondary {
+  background-color: #1e0b57;
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Rejilla de Métricas Superiores */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  background: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.metric-data {
+  display: flex;
+  gap: 8px;
+  font-size: 1.1rem;
+}
+
+.metric-label {
+  font-weight: bold;
+}
+
+/* Grid de Tarjetas de Hábitos */
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.habit-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+}
+
+.habit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.streak-badge {
+  background-color: #fff5eb;
+  color: #fd7e14;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+.habit-description {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  min-height: 45px;
+}
+
+/* Botones Dinámicos de Estado de Acción */
+.btn-mark {
+  background: transparent;
+  color: #211063;
+  border: 1px solid #211063;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.btn-mark:hover {
+  background: #eeeaf7;
+}
+
+.btn-done {
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* 🎯 ESTILOS GENERALES DEL MODAL FLOTANTE */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  z-index: 99999 !important;
+}
+
+.modal-container {
+  background-color: #ffffff !important;
+  width: 100% !important;
+  max-width: 450px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3) !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+}
+
+.modal-header {
+  background-color: #2b1b54 !important;
+  color: #ffffff !important;
+  padding: 15px 20px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.modal-header h3 {
+  margin: 0 !important;
+  font-size: 18px !important;
+  color: #ffffff !important;
+}
+
+.btn-cerrar-modal {
+  background: none !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-size: 24px !important;
+  cursor: pointer !important;
+}
+
+.modal-body {
+  padding: 20px !important;
+  background: #ffffff !important;
+}
+
+.form-group {
+  margin-bottom: 15px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.form-group label {
+  font-weight: 600 !important;
+  margin-bottom: 5px !important;
+  color: #333333 !important;
+  font-size: 14px !important;
+  text-align: left !important;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100% !important;
+  padding: 10px !important;
+  border: 1px solid #ccc !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  box-sizing: border-box !important;
+  background-color: #ffffff !important;
+  color: #333333 !important;
+}
+
+.form-group textarea {
+  resize: vertical !important;
+  height: 80px !important;
+}
+
+.modal-footer {
+  padding: 15px 20px !important;
+  background-color: #f9f9f9 !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  border-top: 1px solid #eee !important;
+}
+
+.btn-cancelar {
+  background-color: #e0e0e0 !important;
+  color: #333333 !important;
+  border: none !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+}
+
+.btn-guardar {
+  background-color: #4a148c !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+}

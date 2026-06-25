@@ -1,0 +1,223 @@
+<div class="dashboard-container">
+
+  <aside class="sidebar">
+    <div class="logo-section">
+      <span class="logo-icon">📊</span>
+      <h2>Hábitos</h2>
+    </div>
+
+    <nav class="nav-menu">
+      <a class="nav-item" style="cursor: pointer;" [class.active]="seccionActiva === 'dashboard'" (click)="cambiarSeccion('dashboard', $event)">
+        <span class="icon">📁</span> Dashboard
+      </a>
+      <a class="nav-item" style="cursor: pointer;" [class.active]="seccionActiva === 'categorias'" (click)="cambiarSeccion('categorias', $event)">
+        <span class="icon">⚙️</span> Gestión de Categorías
+      </a>
+      <a class="nav-item" style="cursor: pointer;" [class.active]="seccionActiva === 'progreso'" (click)="cambiarSeccion('progreso', $event)">
+        <span class="icon">📈</span> Progreso/Metas
+      </a>
+    </nav>
+
+    <div class="user-profile" style="display: flex; align-items: center; gap: 12px; padding: 10px; border-top: 1px solid #eee; margin-top: auto;">
+      <div class="avatar-container" (click)="fileInput.click()" style="position: relative; width: 45px; height: 45px; border-radius: 50%; overflow: hidden; cursor: pointer; border: 2px solid #5a2977; flex-shrink: 0;">
+        <img [src]="imagenPerfilUrl ? imagenPerfilUrl : 'https://cdn-icons-png.flaticon.com/512/149/149071.png'"
+             alt="Perfil"
+             style="width: 100%; height: 100%; object-fit: cover;">
+        <div class="avatar-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); color: white; display: flex; justify-content: center; align-items: center; font-size: 9px; font-weight: bold; opacity: 0; transition: opacity 0.2s ease;">
+          <span>Cambiar</span>
+        </div>
+      </div>
+
+      <input type="file" #fileInput style="display: none;" (change)="onFotoSeleccionada($event)" accept="image/*">
+
+      <div class="user-info" style="display: flex; flex-direction: column; flex-grow: 1;">
+        <span class="user-name" style="font-weight: bold; font-size: 14px; color: #333;"></span>
+        <button class="btn-logout" (click)="cerrarSesion()" style="background: none; border: none; color: #ff4d4d; cursor: pointer; font-size: 11px; padding: 0; text-align: left; width: fit-content;">
+          Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    @if (seccionActiva === 'dashboard') {
+      <header class="action-header">
+        <div class="left-actions">
+          <button class="btn-descargar-tracker" (click)="bajarTracker()">
+            <i class="fas fa-file-pdf"></i> Imprimir Tracker Mensual
+          </button>
+        </div>
+        <button class="btn-primary" (click)="abrirModal()"><span class="icon">＋</span> Nuevo Hábito</button>
+      </header>
+
+      <section class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-icon">🔥</span>
+          <div class="metric-data">
+            <span class="metric-label">Racha Actual:</span>
+            <span class="metric-value">{{ rachaMaxima }} días</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon">✅</span>
+          <div class="metric-data">
+            <span class="metric-label">Completados Hoy:</span>
+            <span class="metric-value">{{ totalCompletados }} / {{ habitos.length }}</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-icon">🏆</span>
+          <div class="metric-data">
+            <span class="metric-label">Siguiente Meta:</span>
+            <span class="metric-value">20 días</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="habits-grid">
+        @for (habito of habitos; track habito.idHabito) {
+          <div class="habit-card">
+            <div class="habit-header">
+              <h3>{{ habito.nombre }}</h3>
+              <span class="streak-badge">🔥 {{ habito.racha || 0 }} días</span>
+            </div>
+            @if (habito && habito.categoria) {
+              <span class="category-tag" style="background-color: #f0e6ff; color: #5a2977; font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: bold; width: fit-content; margin-bottom: 8px; display: inline-block;">
+                🏷️ {{ habito.categoria.nombre }}
+              </span>
+            }
+
+            <p class="habit-description">{{ habito.descripcion }}</p>
+
+            <button
+              [class]="habito.completadoHoy ? 'btn-done' : 'btn-mark'"
+              (click)="alternarHabito(habito)">
+              @if (habito.completadoHoy) {
+                <span>✓ ¡Hecho!</span>
+              } @else {
+                <span>Marcar como hecho</span>
+              }
+            </button>
+          </div>
+        }
+      </section>
+    }
+
+    @if (seccionActiva === 'categorias') {
+      <div class="categories-section" style="animation: fadeIn 0.3s ease-in-out;">
+        <header class="action-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+          <h2 style="margin: 0; color: #333; font-size: 22px;">Gestión de Categorías</h2>
+          <button class="btn-primary" style="background-color: #5a2977;" (click)="abrirModalCategoria()">
+            <span class="icon">＋</span> Nueva Categoría
+          </button>
+        </header>
+
+        <div class="categories-card" style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+            <tr style="border-bottom: 2px solid #eee; color: #666; font-size: 14px;">
+              <th style="padding: 12px 10px;">ID</th>
+              <th style="padding: 12px 10px;">Nombre de la Categoría</th>
+              <th style="padding: 12px 10px; text-align: center;">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+              @for (cat of categorias; track cat.idCategoria) {
+                <tr style="border-bottom: 1px solid #f5f5f5; font-size: 14px; color: #333; transition: background 0.2s;" onmouseover="this.style.backgroundColor='#fafafa'" onmouseout="this.style.backgroundColor='transparent'">
+                  <td style="padding: 14px 10px; color: #888;">#{{ cat.idCategoria }}</td>
+                  <td style="padding: 14px 10px; font-weight: 500; color: #2b1b54;">{{ cat.nombre }}</td>
+                  <td style="padding: 14px 10px; text-align: center;">
+                    <button
+                      style="background: none; border: none; color: #ff4d4d; cursor: pointer; font-size: 13px; font-weight: bold; padding: 4px 8px; border-radius: 4px; transition: background 0.2s;"
+                      onmouseover="this.style.backgroundColor='#fff0f0'"
+                      onmouseout="this.style.backgroundColor='transparent'"
+                      (click)="eliminarCategoria(cat.idCategoria)">
+                      🗑️ Eliminar
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+  </main>
+</div>
+
+@if (mostrarModal) {
+  <div class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Crear Nuevo Hábito</h3>
+        <button class="btn-cerrar-modal" (click)="cerrarModal()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="nombreHabito">Nombre del Hábito:</label>
+          <input type="text" id="nombreHabito" [(ngModel)]="nuevoHabitoNombre" placeholder="Ej. Avanzar Automatización...">
+        </div>
+
+        <div class="form-group">
+          <label for="categoriaHabito">Categoría:</label>
+          <select id="categoriaHabito" [(ngModel)]="idCategoriaSeleccionada">
+            <option [ngValue]="null" disabled selected>-- Selecciona una Categoría --</option>
+            @for (cat of categorias; track cat.idCategoria) {
+              <option [ngValue]="cat.idCategoria">{{ cat.nombre }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcionHabito">Descripción:</label>
+          <textarea id="descripcionHabito" [(ngModel)]="nuevoHabitoDescripcion" placeholder="Ej. Optimizar scripts de Ranorex..."></textarea>
+        </div>
+
+        @if (errorModal) {
+          <p class="error-mensaje">{{ errorModal }}</p>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancelar" (click)="cerrarModal()">Cancelar</button>
+        <button class="btn-guardar" (click)="guardarNuevoHabito()">Guardar Hábito</button>
+      </div>
+    </div>
+  </div>
+}
+
+@if (mostrarModalCategoria) {
+  <div class="modal-overlay">
+    <div class="modal-container" style="max-width: 400px !important;">
+      <div class="modal-header" style="background-color: #5a2977 !important;">
+        <h3>Crear Nueva Categoría</h3>
+        <button class="btn-cerrar-modal" (click)="cerrarModalCategoria()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="nombreCategoria">Nombre de la Categoría:</label>
+          <input type="text" id="nombreCategoria" [(ngModel)]="nuevaCategoriaNombre" placeholder="Ej. Social Service, Negocios, Escuela...">
+        </div>
+
+        @if (errorModalCategoria) {
+          <p class="error-mensaje" style="color: red; font-size: 13px; margin-top: 5px;">{{ errorModalCategoria }}</p>
+        }
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancelar" (click)="cerrarModalCategoria()">Cancelar</button>
+        <button class="btn-guardar" style="background-color: #5a2977 !important;" (click)="guardarNuevaCategoria()">Guardar Categoría</button>
+      </div>
+    </div>
+  </div>
+}
+
+<style>
+  .avatar-container:hover .avatar-overlay {
+    opacity: 1 !important;
+  }
+</style>
